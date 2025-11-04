@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do list</title>
+    <style>
+        .container{
+
+           margin-top: 100px;
+           text-align: center;
+        }
+        .button{
+            background-color: orange;
+            font-weight: bolder;
+            border: 2px solid black;
+            padding: 5px;
+            border-radius: 10% ;
+        }
+        #box{
+            padding: 10px;
+            border: 2px solid black;
+        }
+        #list_item{
+            display: inline-block;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">To-Do list</h1>
+        <br>
+        <div class="row">
+            <form>
+                <div class="input-group">
+                <input type="text" placeholder="To-do item" style="width: 30vw" id="box"> </div>
+                <br>
+                <div class="form-group">
+                    <input type="button" value="Add" onclick="add_item() " style ="width:10vw" class="button" >
+                </div>
+            </form>
+        </div>
+        <div class="row">
+            <ul id="list_item"></ul>
+        </div>
+
+    </div>
+    <script type = "text/javascript">
+         function add_item() {
+        let item = document.getElementById("box");
+        let list_item = document.getElementById("list_item");
+       
+            if(item.value!=""){
+            let make_li = document.createElement("li");
+            make_li.appendChild(document.createTextNode(item.value));
+            list_item.appendChild(make_li);
+
+            make_li.onclick = function(){
+                this.parentNode.removeChild(this);
+            }
+            
+        }
+        else{
+            alert("please add a value to iem")
+        }
+    }
+ 
+    </script>
+
+</body>
+</html>
